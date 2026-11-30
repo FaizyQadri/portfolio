@@ -23,8 +23,25 @@ const Card = styled.div`
 const Image = styled.img`
   width: 100%;
   height: 180px;
+  object-fit: contain;
   background-color: ${({ theme }) => theme.white};
   border-radius: 10px;
+  box-shadow: 0 0 16px 2px rgba(0, 0, 0, 0.3);
+`;
+const Placeholder = styled.div`
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  box-sizing: border-box;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(225deg, hsla(271, 100%, 50%, 0.85) 0%, hsla(294, 100%, 50%, 0.85) 100%);
   box-shadow: 0 0 16px 2px rgba(0, 0, 0, 0.3);
 `;
 const Tags = styled.div`
@@ -106,10 +123,14 @@ const Button = styled.a`
 const ProjectCard = ({ project, setOpenModal }) => {
   return (
     <Card onClick={() => setOpenModal({ state: true, project: project })}>
-      <Image src={project.image} />
+      {project.image ? (
+        <Image src={project.image} alt={project.title} />
+      ) : (
+        <Placeholder>{project.title}</Placeholder>
+      )}
       <Tags>
         {project.tags?.map((tag, index) => (
-          <Tag>{tag}</Tag>
+          <Tag key={index}>{tag}</Tag>
         ))}
       </Tags>
       <Details>
