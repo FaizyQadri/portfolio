@@ -127,8 +127,7 @@ const Skills = () => {
             marginBottom: "40px",
           }}
         >
-          Here are some of my skills on which I have been working on for the
-          past 3 years.
+          Here are the skills I have been using over the past 4+ years.
         </Desc>
 
         <SkillsContainer>
@@ -139,7 +138,7 @@ const Skills = () => {
                 <SkillList>
                   {skill.skills.map((item, index_x) => (
                     <SkillItem key={`skill-x-${index_x}`}>
-                      <SkillImage src={item.image} />
+                      {item.image && <SkillImage src={item.image} alt={item.name} />}
                       {item.name}
                     </SkillItem>
                   ))}
