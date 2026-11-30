@@ -356,26 +356,3 @@ export const projects = [
     webapp: "",
   },
 ];
-    title: "Sunnah Nikaah",
-    date: "2023",
-    description:
-      "Matrimonial app with Razorpay integration, push notifications and Firebase localization.",
-    image: "https://play-lh.googleusercontent.com/9qLU5v23aH88YhlrUWLs8Qt9zxt61k5qxuurwEVxMy3cUUjbBTGWy40PtUbr80ZcDF4=w480-h960-rw",
-    tags: ["React Native", "JavaScript", "Razorpay", "Firebase"],
-    category: "mobile app",
-    github: "",
-    webapp: "",
-  },
-  {
-    id: 4,
-    title: "Nexus-IKK App",
-    date: "2020 - 2021",
-    description:
-      "Construction product app developed and deployed to both Android and iOS stores.",
-    image: "https://play-lh.googleusercontent.com/eCbbIEnvfwW1uQuFZeMK3EvDnOENP45SnYik_yMCQ9kQGm7gP95gLvMjuONGJ6FdKh5b=w480-h960-rw",
-    tags: ["React Native"],
-    category: "mobile app",
-    github: "",
-    webapp: "",
-  },
-];
