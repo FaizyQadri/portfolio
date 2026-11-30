@@ -1,12 +1,16 @@
 export const Bio = {
   name: "Faizan Ansari",
-  roles: ["React Native Developer", "Mobile App Developer"],
+  roles: [
+    "React Native Developer",
+    "Mobile App Developer",
+    "Android & iOS Developer",
+  ],
   description:
-    "Creative and detail-oriented React Native Developer with 3+ years of experience building cross-platform applications across e-commerce, healthcare, and logistics industries. Proficient in TypeScript, JavaScript, Redux Toolkit, and Firebase, with expertise in mobile architecture and performance optimization.",
+    "React Native Developer with 4+ years of experience building and shipping cross-platform Android and iOS apps for ERP, Warehouse Management (WMS), HRMS, fintech (UPI payments) and e-commerce. Delivered features for the NPCI BHIM UPI app (200M+ downloads) and apps used by 600+ delivery partners, with 99%+ uptime in production.",
   github: "https://github.com/faizyqadri",
-  resume:
-    "https://drive.google.com/file/d/16TNHBwTfv1pkuSYmv6p9kCFhv_3x67kk/view?usp=sharing",
+  resume: "/Faizan_Ansari_Software_Developer.pdf",
   linkedin: "https://www.linkedin.com/in/faizan-ansari-1a1796148/",
+  email: "ansarifaizan846@gmail.com",
   twitter: "",
   insta: "",
   facebook: "",
@@ -48,26 +52,17 @@ export const skills = [
     ],
   },
   {
-    title: "Backend",
-    skills: [
-      {
-        name: "Node.js",
-        image: "https://www.vectorlogo.zone/logos/nodejs/nodejs-ar21.svg",
-      },
-      {
-        name: "SQL/MySQL",
-        image:
-          "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAABnRSTlMAAAAAAABupgeRAAABwklEQVR4AVySA3AkQRSG+2wb5TqjeLZt24xt27Zt27Zt20nZm3/SWz2bnRo9fI9NXtmHLf9kQt4akMea5KE6eWdI7yUfjMTurX+sv7jGk+2/rT3TKms7h7Jru15YhUPcL+G86rMpB7/QYTD9AUOOyLtnVrVDuGMWmlvbWdLcV1jf3TU4EVPSdFrHl2NeLMpGoLKOK1IJyCC3FLmob/RRG4r8aheNtLElTbv+2kDDiiT4A4OqJD2TyT3VO4YBav7p0NCSJD3jRsZnnlmGQRQCtD4ERg8Ihp9DUg6c8v3C/UDtqILL2OTcX8dY4Ugoh2DvbcPsE0uQBFoewP1UC2MA88Q8lGPYBMAE59TeNwmmw4Erw+B3RsMPzLqvZkKAe78yhFzS2HNQzklsDxDBOCSVJpa3EjGtb3rlUUVXVpWoFctt6x/nAdzo2C+zGnmQDf/wYPlpn8cVXQhT0TYosOG7+XPzIIgsFo+JCigJSzyp5PrEJlIgEOz9ZyPK8AC7cQouavuC+eIQU9c+GJpXh5XTGfKd4DwxFS3UICwHE5T3Sb1qGGgelU8+mDMr54wLH5YEjaJdbAOdYIno8pqmO/LMD64aAI9KJeRHIoWtAAAAAElFTkSuQmCC",
-      },
-    ],
-  },
-  {
     title: "State Management",
     skills: [
       {
         name: "Redux",
         image:
           "https://d33wubrfki0l68.cloudfront.net/0834d0215db51e91525a25acf97433051f280f2f/c30f5/img/redux.svg",
+      },
+      {
+        name: "SQL/MySQL",
+        image:
+          "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAABnRSTlMAAAAAAABupgeRAAABwklEQVR4AVySA3AkQRSG+2wb5TqjeLZt24xt27Zt27Zt20nZm3/SWz2bnRo9fI9NXtmHLf9kQt4akMea5KE6eWdI7yUfjMTurX+sv7jGk+2/rT3TKms7h7Jru15YhUPcL+G86rMpB7/QYTD9AUOOyLtnVrVDuGMWmlvbWdLcV1jf3TU4EVPSdFrHl2NeLMpGoLKOK1IJyCC3FLmob/RRG4r8aheNtLElTbv+2kDDiiT4A4OqJD2TyT3VO4YBav7p0NCSJD3jRsZnnlmGQRQCtD4ERg8Ihp9DUg6c8v3C/UDtqILL2OTcX8dY4Ugoh2DvbcPsE0uQBFoewP1UC2MA88Q8lGPYBMAE59TeNwmmw4Erw+B3RsMPzLqvZkKAe78yhFzS2HNQzklsDxDBOCSVJpa3EjGtb3rlUUVXVpWoFctt6x/nAdzo2C+zGnmQDf/wYPlpn8cVXQhT0TYosOG7+XPzIIgsFo+JCigJSzyp5PrEJlIgEOz9ZyPK8AC7cQouavuC+eIQU9c+GJpXh5XTGfKd4DwxFS3UICwHE5T3Sb1qGGgelU8+mDMr54wLH5YEjaJdbAOdYIno8pqmO/LMD64aAI9KJeRHIoWtAAAAAElFTkSuQmCC",
       },
       {
         name: "Redux Toolkit",
@@ -113,9 +108,12 @@ export const skills = [
         image: "https://www.vectorlogo.zone/logos/figma/figma-icon.svg",
       },
       {
-        name: "AdobeXD",
-        image:
-          "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAfCAMAAACxiD++AAAAUVBMVEVHcEz/Jr7/J8H/J8P/J8P/Jr7/Jr7/J8TjIamlF3qfFnV4EFgGAAAfABEZAAUuAB7/J8GOcINKKz6ae4+ykqf/4vzJp7320On/3fdxVGbmwdk+1QlEAAAAEXRSTlMAXrrd3gbn////////////u/KB2MgAAAEUSURBVHgBdJEHAoMgDADdM2EHA/9/aIPdLZ5bz3PQCG3XDxX6rm0K4zQv61ZhXeZpFGGad8AqsM+T9Odd6QvUPreNWUBfAotp+hWvBVz7ZtiKgHjX8Gkj3oXhLqC1tryJ897dr1vvPgUViJxsIh1wfziRxQ9Bq4OjXCJKeBeYfwTP5CBQPgMK/oR7gs8A6pDzv+CJ7wFMTER/goaD7wFHnJP7F5RnLgEV+QCESiFKwWEpBaX/BUxSLgm55GsCZAqJKEm8WpAAOSiJc/UvyOkIWBLKEkeHPwJaCZyfekiCmGT2n4KKOajyoHwkBJ+Zc/gcTTFA6QJAuQ8Epb+EOiLcRlgBwTRJMFUTzBeEchbhvEkwdwMADuQ1DGFla/cAAAAASUVORK5CYII=",
+        name: "Git",
+        image: "https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg",
+      },
+      {
+        name: "GitHub",
+        image: "https://www.vectorlogo.zone/logos/github/github-icon.svg",
       },
       {
         name: "JIRA",
@@ -149,69 +147,136 @@ export const skills = [
       },
     ],
   },
+  {
+    title: "Mobile & Device",
+    skills: [
+      {
+        name: "Android",
+        image: "https://www.vectorlogo.zone/logos/android/android-icon.svg",
+      },
+      {
+        name: "iOS",
+        image: "https://www.vectorlogo.zone/logos/apple/apple-icon.svg",
+      },
+      { name: "Barcode / QR Scanning", image: "" },
+      { name: "VisionCamera", image: "" },
+      { name: "Bluetooth Printing", image: "" },
+      { name: "Honeywell Scanners", image: "" },
+      { name: "Geolocation", image: "" },
+      { name: "Native Modules", image: "" },
+      { name: "OTA Updates", image: "" },
+    ],
+  },
+  {
+    title: "ML & Payments",
+    skills: [
+      {
+        name: "TensorFlow Lite",
+        image: "https://www.vectorlogo.zone/logos/tensorflow/tensorflow-icon.svg",
+      },
+      {
+        name: "OpenCV",
+        image: "https://www.vectorlogo.zone/logos/opencv/opencv-icon.svg",
+      },
+      { name: "Razorpay", image: "" },
+      { name: "UPI Payments", image: "" },
+      { name: "FCM Push Notifications", image: "" },
+      { name: "Crashlytics", image: "" },
+    ],
+  },
 ];
+
 
 export const experiences = [
   {
     id: 0,
     role: "React Native Developer",
-    company: "Aventior Digital",
-    date: "Oct 2024 - Present",
-    desc: "Developed the BerainSFA application, implemented check-in/check-out using Server Sent Events, and created Bluetooth printer and Location modules.",
+    company: "8848 Digital LLP",
+    date: "Jan 2026 - Present",
+    location: "Mumbai, India",
+    desc: [
+      "Built the Lifelong ERP app in React Native/TypeScript across 6 areas: HRMS, WMS, POS, TMS, Vendor Portal and Master Carton.",
+      "Developed 5 HRMS modules including biometric attendance, leave management and expense claims.",
+      "Delivered 6 WMS modules (GRN, put-away, pick list, packing, cycle count, audits) on Honeywell handheld scanners.",
+      "Added Bluetooth label printing and improved long/dense barcode scanning with react-native-vision-camera.",
+      "Set up Dev, UAT and Production builds via Android product flavors; managed releases and hotfixes with 99%+ uptime.",
+    ],
     skills: [
       "React Native",
-      "Kotlin",
-      "JavaScript",
       "TypeScript",
-      "Bluetooth",
-      "Location Module",
+      "Redux",
+      "VisionCamera",
+      "Bluetooth Printing",
+      "Product Flavors",
     ],
   },
   {
     id: 1,
-    role: "Software Engineer I",
-    company: "Webcubator Technologies",
-    date: "Aug 2024 - Oct 2024",
-    desc: "Built CGMPlus healthcare app for glucose tracking. Designed patient data forms and background syncing for server analytics.",
-    skills: ["React Native", "JavaScript", "Background Services", "Data Forms"],
+    role: "Software Developer (React Native)",
+    company: "Applied Cloud Computing",
+    date: "Sep 2025 - Jan 2026",
+    location: "Mumbai, India",
+    desc: [
+      "Re-architected navigation in the NPCI BHIM UPI app (200M+ downloads) with React Navigation 6+, improving navigation speed by 15%.",
+      "Integrated a payment gateway into Gold Jar, letting 16M+ monthly BHIM users securely buy 24K digital gold.",
+      "Fixed navigation crashes on Android and iOS through root cause analysis.",
+      "Supported Play Store and App Store releases and built an OTA updates proof of concept.",
+    ],
+    skills: [
+      "React Native",
+      "TypeScript",
+      "React Navigation",
+      "Payment Gateway",
+      "UPI",
+      "OTA Updates",
+    ],
   },
   {
     id: 2,
-    role: "React Native Developer",
-    company: "Confidev Technology",
-    date: "Jun 2023 - Jul 2024",
-    desc: "Built a high-traffic matrimonial app, integrated Razorpay, push notifications, and Firebase localization.",
+    role: "Software Developer (React Native)",
+    company: "Aventior Digital Pvt Ltd",
+    date: "Oct 2024 - Sep 2025",
+    location: "Remote",
+    desc: [
+      "Scaled a Sales Force Automation (SFA) app for 600+ delivery partners, moving water deliveries from paper to mobile.",
+      "Reduced invalid image uploads by 30% with an OpenCV image-quality check.",
+      "Built a TensorFlow Lite native module for real-time on-device detection of bottles and cartons.",
+      "Launched live location tracking and Bluetooth printing of receipts and invoices.",
+    ],
     skills: [
       "React Native",
-      "JavaScript",
-      "Firebase",
-      "Razorpay",
-      "Push Notifications",
+      "TypeScript",
+      "Kotlin",
+      "TensorFlow Lite",
+      "OpenCV",
+      "Geolocation",
     ],
   },
   {
     id: 3,
     role: "React Native Developer",
-    company: "Mypcot Infotech",
-    date: "Jul 2022 - May 2023",
-    desc: "Developed an e-commerce app, optimized architecture, and integrated APIs with Axios.",
-    skills: ["React Native", "JavaScript", "Razorpay", "Firebase", "Axios"],
+    company: "Confidev Tech",
+    date: "Jun 2023 - Jul 2024",
+    location: "Mumbai, India",
+    desc: [
+      "Owned 100% of mobile development as the sole React Native developer, from features to store releases.",
+      "Built the full mobile UI in TypeScript with responsive layouts for all Android and iOS screens.",
+      "Integrated Razorpay for secure in-app payments and shipped releases on Google Play and the App Store.",
+    ],
+    skills: ["React Native", "TypeScript", "Razorpay", "Firebase"],
   },
   {
     id: 4,
-    role: "Junior React Native Developer",
-    company: "Ace International",
-    date: "Jan 2021 - May 2021",
-    desc: "Built Dine-In module and multilingual support; used Redux and Axios for integration.",
-    skills: ["React Native", "Redux", "Axios"],
-  },
-  {
-    id: 5,
-    role: "Junior React Native Developer",
-    company: "Freelance",
-    date: "2020 - 2021",
-    desc: "Developed Nexus-IKK App for a construction business; deployed to Play Store and App Store.",
-    skills: ["React Native", "Deployment"],
+    role: "React Native Developer",
+    company: "Mypcot Infotech",
+    date: "Jul 2022 - May 2023",
+    location: "Mumbai, India",
+    desc: [
+      "Developed e-commerce shopping screens across 4 product categories.",
+      "Integrated REST APIs for products, profile, cart and orders, plus Razorpay checkout.",
+      "Configured Firebase Cloud Messaging push notifications for order and offer updates.",
+    ],
+    skills: ["React Native", "JavaScript", "Razorpay", "Firebase", "REST APIs"],
   },
 ];
 
@@ -219,49 +284,95 @@ export const education = [
   {
     id: 0,
     img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAgCAMAAADZqYNOAAACK1BMVEVHcExLQj6rsKKnpp1vcnF9f2hmZ185QVYgJzoEBA0XDi4WEDNgYlxWWFKAgICTlJM8EBJPTk9NTknv8PJEP0AzQGfZ3ds4OTQtJyjIzcU3QFa5urh1fFu5u7c9LSxdRSEsJB9UWVZ/f3wAAAB9eFSSk5JOT0hub2+Fj2W/wLqKi47j5OFlXVuhop5STE2Lf0pqbGlgX2CqlzdMSURoZleipaVTQ0MiMVw4GxnS1NCenZhjaXF7hYxeRjRDKCOGjI44NC55eHxLPDzDycdlZVlFP1Y+PT1EZLzO4Jo4WLDL3pZ5lMw5WrSNWybO3qBng8aFgXFPb8aQpcqittfAypJlORm9uqTV5qLS5J24x+DK2puahjxxcmDF1Y+4sZXT0ruyv3CZkHVvOxWgci1ZJQ2Dbk5JasHH0+aquMTT2dSnlFd6emuLcTCbmY+wtX/H1Jve4MqXlntNQTtEJRSEUCORmFytgzJzj8tRbr66w5LK06eZfzgAAADQ3qzn5taQmmq0vYmfp29rZkyjsXbFw7B0b0mOjGe2yXepppZ3QBvNtTdkg9CBlLqEnMpifcGNptedi1JFWpe7xtTU4O+IiYTe5vKMZSRjY1jJzrTd7qqijEGQfEvS0sy8yIaaqL/19OopKymmn4dREwmhqrZaUS5MPClfVkW+0X3u2DuAXifnzjuLf17dwz5ef9WUiU9SbK21qW2dpYazpmHZ17t8hEuhr2J5TCdJNSB3gZLjWqYcAAAAR3RSTlMA0v7+XY+Kgm07RD2QFfTl+7p1NEWBG/yA/nzx/t+t/Oc42C6X9fvv/vz7+Mvwq6iroP2l3nntldzgp/JM9PSDoJ7mlfNT8XrXY1QAAAJtSURBVCiRY2AgDDg5IIAdDERFRdl5kWTNPYHABwSAFIg5UQRJlrXCHQImQigfJk5kWabAikAgWN9akZaWFpjWG4IiG97j3+3v758d3bcWyOirqkSRjajyBoLeKdN6QHRGRCWKvREeGUFAMCEnt78/KKjWL4QbSZYt3M8vIzg4OCs6F0hKhoeHcCHJ8oT7ecyInBS5rpo5MnKS38bpAcgms3l4eXlkpqdPiI5Lj6xtiKmM4kKR9YiK8kufnFUdNzkzZHpMVD6KrJdXc6xHwdQNm/Km1oYUyszMR/YRj4dXYyzQ7FnRWVUR+YUxM6NQZL282vI8PEJycqqb6mXExYtiUHyUNzeguMErKisnYUFNjTifWo0ikqxQW8CypiX5TY2zYtX4+Pj5VbOVkWTZ63PDFsYExDE1xGpoqavz8+UhmyyxvFCyI4w5MawlbK5GfXN2YwKyrGtzaXZRcWJ8QV3d5pD29vblpcJIsgwyCVtbEztaNKU1meMXliYkmMBlTA0MWfhLW1ML4+dr66pKt8SlLtniKKSvbyUGlBSUX9Ml76awPTWxYL62rGVmWNjqpYwKK1d0LdVhYOBdsKNrTSiPmEJqYvwcaVlZSaa4VEZhxpUrorUYQXozVhuFLjJjYVwWwMSsy5w7pc2Bozgp1KhjDigmlBcvFkopSw41NjUOiC+YEWBgIxda5ivAXqcEdpWgNa9cqK9vSpGzsJALi7C97bQy3xQJXiUWuLsNi0uSO1OKdEzkBJKSkjsFOBjEkD3MYpfkW5ac5Fvim1yyyAI5DsBATE9+W2eKr29JqIAEuhxEvx6jmZMgC1Y5bAAAHYu64kdBcXkAAAAASUVORK5CYII=",
-    school: "University of Mumbai",
-    date: "Jun 2014 - May 2018",
+    school: "J M Patel College, Mumbai",
+    date: "2014 - 2017",
     grade: "",
-    desc: "Completed BSc in Information Technology.",
-    degree: "BSc in Information Technology",
+    desc: "Bachelor of Science in Information Technology from the University of Mumbai.",
+    degree: "B.Sc. in Information Technology",
   },
 ];
 
 export const projects = [
   {
     id: 0,
-    title: "BerainSFA",
-    date: "2024",
+    title: "BHIM UPI - Gold Jar",
+    date: "2025",
     description:
-      "Corporate app for water delivery in KSA. Includes check-in/out with SSE, printing module, location tracking.",
+      "Digital gold purchase feature in NPCI's BHIM UPI app (200M+ downloads). Built purchase screens, integrated the payment gateway and re-architected navigation for 15% faster transitions.",
     image:
-      "https://play-lh.googleusercontent.com/LGdVyUajEaQyAuvScSVXdRM3GB4l_9oK0Aiy1H2LDGDDq-fbLhW-p8b2nJM-GaJMVho=s96-rw",
-    tags: ["React Native", "Kotlin", "Java", "TypeScript", "SSE", "Bluetooth"],
+      "https://play-lh.googleusercontent.com/rPJLwugORRZudZYpG6HrP2ejHgdinQzqkKgdPvsoCM5jc_7d507xaYCVUWELWOTu2OEEdwtZNJ7ySq5Mpj2S7DQ=w240-h480-rw",
+    tags: ["React Native", "TypeScript", "Payment Gateway", "UPI"],
     category: "mobile app",
     github: "",
-    webapp: "",
+    webapp: "https://play.google.com/store/apps/details?id=in.org.npci.upiapp",
   },
   {
     id: 1,
-    title: "Sunnah Nikaah",
-    date: "2023",
+    title: "Lifelong Flow (ERP)",
+    date: "2026",
     description:
-      "Matrimonial app with Razorpay integration, push notifications, and Firebase localization.",
+      "Enterprise app covering HRMS, WMS, POS, TMS, Vendor Portal and Master Carton, running on Honeywell handheld scanners with Bluetooth label printing.",
     image:
-      "https://play-lh.googleusercontent.com/9qLU5v23aH88YhlrUWLs8Qt9zxt61k5qxuurwEVxMy3cUUjbBTGWy40PtUbr80ZcDF4=w480-h960-rw",
-    tags: ["React Native", "JavaScript", "RazorPay", "Firebase"],
+      "https://play-lh.googleusercontent.com/ArTtSRRBMpT7sc7FZj-eu9rl-IqdWX1ztAVSBdcRDZLLURgkeu4VNEwtmXyllD3fuM6nUJnuGazq4LUojS6SRQ=w240-h480-rw",
+    tags: ["React Native", "TypeScript", "VisionCamera", "Bluetooth"],
+    category: "mobile app",
+    github: "",
+    webapp: "https://play.google.com/store/apps/details?id=com.lifelong.flow",
+  },
+  {
+    id: 2,
+    title: "BerainSFA",
+    date: "2024 - 2025",
+    description:
+      "Sales Force Automation app for 600+ water delivery partners with on-device TensorFlow Lite detection, OpenCV image checks, live tracking and Bluetooth printing.",
+    image: "https://play-lh.googleusercontent.com/LGdVyUajEaQyAuvScSVXdRM3GB4l_9oK0Aiy1H2LDGDDq-fbLhW-p8b2nJM-GaJMVho=s96-rw",
+    tags: ["React Native", "Kotlin", "TensorFlow Lite", "OpenCV", "Bluetooth"],
     category: "mobile app",
     github: "",
     webapp: "",
   },
   {
-    id: 2,
+    id: 3,
+    title: "Sunnah Nikaah",
+    date: "2023",
+    description:
+      "Matrimonial app with Razorpay integration, push notifications and Firebase localization.",
+    image: "https://play-lh.googleusercontent.com/9qLU5v23aH88YhlrUWLs8Qt9zxt61k5qxuurwEVxMy3cUUjbBTGWy40PtUbr80ZcDF4=w480-h960-rw",
+    tags: ["React Native", "JavaScript", "Razorpay", "Firebase"],
+    category: "mobile app",
+    github: "",
+    webapp: "",
+  },
+  {
+    id: 4,
     title: "Nexus-IKK App",
     date: "2020 - 2021",
     description:
       "Construction product app developed and deployed to both Android and iOS stores.",
-    image:
-      "https://play-lh.googleusercontent.com/eCbbIEnvfwW1uQuFZeMK3EvDnOENP45SnYik_yMCQ9kQGm7gP95gLvMjuONGJ6FdKh5b=w480-h960-rw",
+    image: "https://play-lh.googleusercontent.com/eCbbIEnvfwW1uQuFZeMK3EvDnOENP45SnYik_yMCQ9kQGm7gP95gLvMjuONGJ6FdKh5b=w480-h960-rw",
+    tags: ["React Native"],
+    category: "mobile app",
+    github: "",
+    webapp: "",
+  },
+];
+    title: "Sunnah Nikaah",
+    date: "2023",
+    description:
+      "Matrimonial app with Razorpay integration, push notifications and Firebase localization.",
+    image: "https://play-lh.googleusercontent.com/9qLU5v23aH88YhlrUWLs8Qt9zxt61k5qxuurwEVxMy3cUUjbBTGWy40PtUbr80ZcDF4=w480-h960-rw",
+    tags: ["React Native", "JavaScript", "Razorpay", "Firebase"],
+    category: "mobile app",
+    github: "",
+    webapp: "",
+  },
+  {
+    id: 4,
+    title: "Nexus-IKK App",
+    date: "2020 - 2021",
+    description:
+      "Construction product app developed and deployed to both Android and iOS stores.",
+    image: "https://play-lh.googleusercontent.com/eCbbIEnvfwW1uQuFZeMK3EvDnOENP45SnYik_yMCQ9kQGm7gP95gLvMjuONGJ6FdKh5b=w480-h960-rw",
     tags: ["React Native"],
     category: "mobile app",
     github: "",
