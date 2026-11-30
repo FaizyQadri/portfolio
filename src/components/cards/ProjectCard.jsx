@@ -1,150 +1,170 @@
-import React from "react";
 import styled from "styled-components";
+import { FaArrowRight, FaGooglePlay } from "react-icons/fa6";
 
-const Card = styled.div`
-  width: 330px;
-  height: 490px;
-  background-color: ${({ theme }) => theme.card};
-  cursor: pointer;
-  border-radius: 10px;
-  box-shadow: 0 0 12px 4px rgba(0, 0, 0, 0.4);
-  overflow: hidden;
-  padding: 26px 20px;
+const Card = styled.article`
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  transition: all 0.5s ease-in-out;
+  overflow: hidden;
+  border-radius: 16px;
+  background: ${({ theme }) => theme.card};
+  border: 1px solid ${({ theme }) => theme.border};
+  box-shadow: 0 0 12px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s, border-color 0.3s;
   &:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 0 50px 4px rgba(0, 0, 0, 0.6);
-    filter: brightness(1.1);
+    transform: translateY(-8px);
+    border-color: ${({ theme }) => theme.primary};
   }
 `;
-const Image = styled.img`
-  width: 100%;
-  height: 180px;
-  object-fit: contain;
-  background-color: ${({ theme }) => theme.white};
-  border-radius: 10px;
-  box-shadow: 0 0 16px 2px rgba(0, 0, 0, 0.3);
-`;
-const Placeholder = styled.div`
-  width: 100%;
-  height: 180px;
-  border-radius: 10px;
+
+const Preview = styled.div`
+  height: 190px;
+  padding: 18px 16px 0;
   display: flex;
-  align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 16px;
-  box-sizing: border-box;
-  font-size: 24px;
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(225deg, hsla(271, 100%, 50%, 0.85) 0%, hsla(294, 100%, 50%, 0.85) 100%);
-  box-shadow: 0 0 16px 2px rgba(0, 0, 0, 0.3);
+  gap: 10px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #2a1658 0%, #14142a 100%);
+  img {
+    width: 30%;
+    height: auto;
+    align-self: flex-start;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  }
+  img:nth-child(2) {
+    margin-top: -8px;
+  }
 `;
-const Tags = styled.div`
-  width: 100%;
+
+const Body = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 20px;
+`;
+
+const Head = styled.div`
   display: flex;
   align-items: center;
+  gap: 12px;
+  img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #fff;
+    object-fit: cover;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  p {
+    font-size: 12px;
+    color: ${({ theme }) => theme.text_secondary};
+  }
+`;
+
+const Description = styled.p`
+  font-size: 14px;
+  line-height: 1.6;
+  color: ${({ theme }) => theme.text_secondary};
+`;
+
+const Tags = styled.ul`
+  display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 4px;
-`;
-const Tag = styled.div`
-  font-size: 12px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.primary};
-  background-color: ${({ theme }) => theme.primary + 15};
-  padding: 2px 8px;
-  border-radius: 10px;
-`;
-const Details = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0px;
-  padding: 0px 2px;
-`;
-const Title = styled.div`
-  font-size: 20px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_secondary};
-  overflow: hidden;
-  display: -webkit-box;
-  max-width: 100%;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-`;
-const Date = styled.div`
-  font-size: 12px;
-  margin-left: 2px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.text_secondary + 80};
-  @media only screen and (max-width: 768px) {
-    font-size: 10px;
+  li {
+    padding: 2px 10px;
+    border-radius: 10px;
+    background: rgba(133, 76, 230, 0.18);
+    color: ${({ theme }) => theme.primaryLight};
+    font-size: 12px;
   }
 `;
-const Description = styled.div`
-  font-weight: 400;
-  color: ${({ theme }) => theme.text_secondary + 99};
-  overflow: hidden;
-  margin-top: 8px;
-  display: -webkit-box;
-  max-width: 100%;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  text-overflow: ellipsis;
-`;
-const Members = styled.div`
+
+const Actions = styled.div`
+  margin-top: auto;
+  padding-top: 6px;
   display: flex;
-  align-items: center;
-  padding-left: 10px;
-`;
-const Avatar = styled.img`
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  margin-left: -10px;
-  background-color: ${({ theme }) => theme.white};
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  border: 3px solid ${({ theme }) => theme.card};
-`;
-const Button = styled.a`
-  color: ${({ theme }) => theme.primary};
-  text-decoration: none;
-  font-weight: 600;
-  text-align: center;
+  gap: 10px;
 `;
 
-const ProjectCard = ({ project, setOpenModal }) => {
-  return (
-    <Card onClick={() => setOpenModal({ state: true, project: project })}>
-      {project.image ? (
-        <Image src={project.image} alt={project.title} />
-      ) : (
-        <Placeholder>{project.title}</Placeholder>
-      )}
+const Action = styled.button`
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid ${({ theme }) => theme.primary};
+  background: ${({ theme, $solid }) => ($solid ? theme.primary : "transparent")};
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+`;
+
+const ProjectCard = ({ project, onOpen }) => (
+  <Card>
+    <Preview aria-hidden="true">
+      {project.screenshots.slice(0, 3).map((src) => (
+        <img
+          key={src}
+          src={src}
+          alt=""
+          loading="lazy"
+          referrerPolicy="no-referrer"
+        />
+      ))}
+    </Preview>
+    <Body>
+      <Head>
+        <img
+          src={project.icon}
+          alt=""
+          width="48"
+          height="48"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+        />
+        <div>
+          <h3>{project.title}</h3>
+          <p>{project.date}</p>
+        </div>
+      </Head>
+      <Description>{project.description}</Description>
       <Tags>
-        {project.tags?.map((tag, index) => (
-          <Tag key={index}>{tag}</Tag>
+        {project.tags.map((tag) => (
+          <li key={tag}>{tag}</li>
         ))}
       </Tags>
-      <Details>
-        <Title>{project.title}</Title>
-        <Date>{project.date}</Date>
-        <Description>{project.description}</Description>
-      </Details>
-      <Members>
-        {project.member?.map((member) => (
-          <Avatar src={member.img} />
-        ))}
-      </Members>
-    </Card>
-  );
-};
+      <Actions>
+        <Action
+          $solid
+          type="button"
+          onClick={() => onOpen(project)}
+          aria-label={`View ${project.title} details`}
+        >
+          Details <FaArrowRight aria-hidden="true" />
+        </Action>
+        <Action
+          as="a"
+          href={project.playStore}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${project.title} on Google Play`}
+        >
+          <FaGooglePlay aria-hidden="true" /> Play Store
+        </Action>
+      </Actions>
+    </Body>
+  </Card>
+);
 
 export default ProjectCard;

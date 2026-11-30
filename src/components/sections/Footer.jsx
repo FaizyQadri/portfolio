@@ -1,128 +1,99 @@
-import React from "react";
 import styled from "styled-components";
-import { Bio } from "../../data/constants";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import TwitterIcon from "@mui/icons-material/Twitter";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import InstagramIcon from "@mui/icons-material/Instagram";
+import { FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { Bio, sections } from "../../data/constants";
 
-const FooterContainer = styled.div`
-  width: 100%;
-  padding: 2rem 0;
-  display: flex;
-  justify-content: center;
+const Container = styled.footer`
   position: relative;
   z-index: 1;
-`;
-
-const FooterWrapper = styled.div`
-  width: 100%;
-  max-width: 1200px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
   align-items: center;
-  padding: 1rem;
-  color: ${({ theme }) => theme.text_primary};
+  gap: 22px;
+  padding: 48px 16px 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 `;
 
-const Logo = styled.div`
-  font-weight: 600;
+const Logo = styled.p`
   font-size: 20px;
-  color: ${({ theme }) => theme.primary};
+  font-weight: 600;
+  color: ${({ theme }) => theme.primaryLight};
 `;
 
-const Nav = styled.nav`
-  width: 100%;
-  max-width: 800px;
-  margin-top: 0.5rem;
+const Links = styled.ul`
   display: flex;
-  flex-direction: row;
-  gap: 2rem;
+  flex-wrap: wrap;
   justify-content: center;
-  @media (max-width: 768px) {
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    text-align: center;
-    font-size: 12px;
+  gap: 12px 28px;
+  a {
+    text-decoration: none;
+    font-size: 15px;
+  }
+  a:hover {
+    color: ${({ theme }) => theme.primaryLight};
   }
 `;
 
-const NavLink = styled.a`
-  color: ${({ theme }) => theme.text_primary};
-  text-decoration: none;
-  font-size: 1.2rem;
-  transition: color 0.2s ease-in-out;
-  &:hover {
-    color: ${({ theme }) => theme.primary};
-  }
-  @media (max-width: 768px) {
-    font-size: 1rem;
-  }
-`;
-
-const SocialMediaIcons = styled.div`
+const Socials = styled.ul`
   display: flex;
-  margin-top: 1rem;
-`;
-const SocialMediaIcon = styled.a`
-  display: inline-block;
-  margin: 0 1rem;
-  font-size: 1.5rem;
-  color: ${({ theme }) => theme.text_primary};
-  transition: color 0.2s ease-in-out;
-  &:hover {
-    color: ${({ theme }) => theme.primary};
+  gap: 16px;
+  a {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid ${({ theme }) => theme.border};
+    font-size: 19px;
+  }
+  a:hover {
+    border-color: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.primaryLight};
   }
 `;
 
 const Copyright = styled.p`
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.soft2};
+  font-size: 13px;
+  color: ${({ theme }) => theme.text_secondary};
   text-align: center;
 `;
 
-const Footer = () => {
-  return (
-    <FooterContainer>
-      <FooterWrapper>
-        <Logo>Faizan Ansari</Logo>
-        <Nav>
-          <NavLink href="#About">About</NavLink>
-          <NavLink href="#Skills">Skills</NavLink>
-          <NavLink href="#Experience">Experience</NavLink>
-          <NavLink href="#Projects">Projects</NavLink>
-          <NavLink href="#Education">Education</NavLink>
-          <NavLink href="#Contact">Contact</NavLink>
-        </Nav>
-        <SocialMediaIcons>
-          {Bio.facebook && (
-            <SocialMediaIcon href={Bio.facebook} target="_blank" rel="noreferrer">
-              <FacebookIcon />
-            </SocialMediaIcon>
-          )}
-          {Bio.twitter && (
-            <SocialMediaIcon href={Bio.twitter} target="_blank" rel="noreferrer">
-              <TwitterIcon />
-            </SocialMediaIcon>
-          )}
-          {Bio.linkedin && (
-            <SocialMediaIcon href={Bio.linkedin} target="_blank" rel="noreferrer">
-              <LinkedInIcon />
-            </SocialMediaIcon>
-          )}
-          {Bio.insta && (
-            <SocialMediaIcon href={Bio.insta} target="_blank" rel="noreferrer">
-              <InstagramIcon />
-            </SocialMediaIcon>
-          )}
-        </SocialMediaIcons>
-        <Copyright>&copy; {new Date().getFullYear()} Faizan Ansari. All rights reserved.</Copyright>
-      </FooterWrapper>
-    </FooterContainer>
-  );
-};
+const socials = [
+  { label: "GitHub", href: Bio.github, Icon: FaGithub },
+  { label: "LinkedIn", href: Bio.linkedin, Icon: FaLinkedinIn },
+  { label: "Email", href: `mailto:${Bio.email}`, Icon: FaEnvelope },
+];
+
+const Footer = () => (
+  <Container>
+    <Logo>{Bio.name}</Logo>
+    <nav aria-label="Footer">
+      <Links>
+        {sections.map(({ id, label }) => (
+          <li key={id}>
+            <a href={`#${id}`}>{label}</a>
+          </li>
+        ))}
+      </Links>
+    </nav>
+    <Socials>
+      {socials.map(({ label, href, Icon }) => (
+        <li key={label}>
+          <a
+            href={href}
+            aria-label={label}
+            target={href.startsWith("http") ? "_blank" : undefined}
+            rel="noreferrer"
+          >
+            <Icon aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </Socials>
+    <Copyright>
+      &copy; {new Date().getFullYear()} {Bio.name}. All rights reserved.
+    </Copyright>
+  </Container>
+);
 
 export default Footer;

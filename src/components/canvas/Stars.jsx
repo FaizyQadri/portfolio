@@ -1,53 +1,71 @@
-import React, { useRef, useState, Suspense } from "react";
+import { useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Points, PointMaterial, Preload } from "@react-three/drei";
-import * as random from "maath/random/dist/maath-random.esm";
-import styled from "styled-components";
 
-const StyledCanvasWrapper = styled.div`
-  width: 100%;
-  height: auto;
-  position: absolute;
-  inset: 0;
-`;
+const STAR_COUNT = 1600;
+const RADIUS = 1.2;
 
-const Stars = (props) => {
-  const ref = useRef();
-  const [sphere] = useState(() =>
-    random.inSphere(new Float32Array(5000), { radius: 1.2 })
-  );
+// Evenly spread random points inside a sphere (3 values per star).
+const createStars = () => {
+  const positions = new Float32Array(STAR_COUNT * 3);
+  for (let i = 0; i < STAR_COUNT; i += 1) {
+    let x, y, z;
+    do {
+      x = Math.random() * 2 - 1;
+      y = Math.random() * 2 - 1;
+      z = Math.random() * 2 - 1;
+    } while (x * x + y * y + z * z > 1);
+    positions.set([x * RADIUS, y * RADIUS, z * RADIUS], i * 3);
+  }
+  return positions;
+};
+
+const Stars = ({ animate }) => {
+  const ref = useRef(null);
+  const [positions] = useState(createStars);
 
   useFrame((state, delta) => {
-    ref.current.rotation.x -= delta / 10;
-    ref.current.rotation.y -= delta / 15;
+    if (!animate) return;
+    ref.current.rotation.x -= delta / 30;
+    ref.current.rotation.y -= delta / 45;
   });
 
   return (
     <group rotation={[0, 0, Math.PI / 4]}>
-      <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
-        <PointMaterial
+      <points ref={ref}>
+        <bufferGeometry>
+          <bufferAttribute
+            attach="attributes-position"
+            array={positions}
+            count={STAR_COUNT}
+            itemSize={3}
+          />
+        </bufferGeometry>
+        <pointsMaterial
           transparent
           color="#f272c8"
-          size={0.002}
-          sizeAttenuation={true}
+          size={0.0025}
+          sizeAttenuation
           depthWrite={false}
         />
-      </Points>
+      </points>
     </group>
   );
 };
 
-const StyledStarsCanvas = () => {
+const StarCanvas = () => {
+  const animate = !window.matchMedia("(prefers-reduced-motion: reduce)")
+    .matches;
+
   return (
-    <StyledCanvasWrapper>
-      <Canvas camera={{ position: [0, 0, 1] }}>
-        <Suspense fallback={null}>
-          <Stars />
-        </Suspense>
-        <Preload all />
-      </Canvas>
-    </StyledCanvasWrapper>
+    <Canvas
+      // The near plane hides stars that would show up as large squares.
+      camera={{ position: [0, 0, 1], near: 0.4 }}
+      dpr={[1, 1.5]}
+      frameloop={animate ? "always" : "demand"}
+    >
+      <Stars animate={animate} />
+    </Canvas>
   );
 };
 
-export default StyledStarsCanvas;
+export default StarCanvas;

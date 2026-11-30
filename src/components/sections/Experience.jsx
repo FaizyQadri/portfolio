@@ -1,80 +1,70 @@
-import React from "react";
 import styled from "styled-components";
 import { experiences } from "../../data/constants";
-import { VerticalTimeline } from "react-vertical-timeline-component";
-import "react-vertical-timeline-component/style.min.css";
-import ExperienceCard from "../cards/ExperienceCard";
+import Section from "../common/Section";
+import { Timeline, TimelineItem } from "../common/Timeline";
 
-const Container = styled.div`
-margin-top: 100px;
-display: flex;
-flex-direction: column;
-justify-content: center;
-position: relative;
-z-index: 1;
-align-items: center;
-`;
-const Wrapper = styled.div`
-  position: relative;
+const Points = styled.ul`
+  list-style: disc;
+  margin-top: 14px;
+  padding-left: 18px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-direction: column;
-  width: 100%;
-  max-width: 1100px;
-  gap: 12px;
-  @media (max-width: 960px) {
-    flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(242, 243, 244, 0.85);
+`;
+
+const Tags = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  li {
+    padding: 3px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(242, 243, 244, 0.22);
+    font-size: 12.5px;
   }
 `;
 
-const Title = styled.div`
-  font-size: 52px;
-  text-align: center;
-  font-weight: 600;
-  margin-top: 20px;
-  color: ${({ theme }) => theme.text_primary};
-  @media (max-width: 768px) {
-    margin-top: 12px;
-    font-size: 32px;
-  }
-`;
+const getInitials = (name) =>
+  name
+    .split(" ")
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
 
-const Desc = styled.div`
-  font-size: 18px;
-  text-align: center;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_secondary};
-  @media (max-width: 768px) {
-    font-size: 16px;
-  }
-`;
-
-const Experience = () => {
-  return (
-    <Container id="Experience">
-      <Wrapper>
-        <Title>Experience</Title>
-        <Desc
-          style={{
-            marginBottom: "40px",
-          }}
+const Experience = () => (
+  <Section
+    id="experience"
+    title="Experience"
+    subtitle="Where I have worked and what I shipped there."
+  >
+    <Timeline>
+      {experiences.map((job) => (
+        <TimelineItem
+          key={job.company}
+          marker={getInitials(job.company)}
+          title={job.role}
+          subtitle={`${job.company} · ${job.location}`}
+          date={job.date}
         >
-          My work experience as a software engineer and working on different
-          companies and projects.
-        </Desc>
-
-        <VerticalTimeline>
-          {experiences.map((experience, index) => (
-            <ExperienceCard
-              key={`experience-${index}`}
-              experience={experience}
-            />
-          ))}
-        </VerticalTimeline>
-      </Wrapper>
-    </Container>
-  );
-};
+          <Points>
+            {job.desc.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </Points>
+          <Tags aria-label="Skills used">
+            {job.skills.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </Tags>
+        </TimelineItem>
+      ))}
+    </Timeline>
+  </Section>
+);
 
 export default Experience;

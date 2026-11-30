@@ -1,172 +1,221 @@
-import React, { useRef } from "react";
+import { lazy, useRef, useState } from "react";
 import styled from "styled-components";
 import emailjs from "@emailjs/browser";
-import EarthCanvas from "../canvas/Earth";
+import { FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { Bio } from "../../data/constants";
+import useNearViewport from "../../hooks/useNearViewport";
+import Section from "../common/Section";
+import SafeCanvas from "../common/SafeCanvas";
 
-const Container = styled.div`
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  z-index: 1;
-  align-items: center;
-  @media (max-width: 960px) {
-    padding: 0px;
-  }
-`;
+const EarthCanvas = lazy(() => import("../canvas/Earth"));
 
-const Wrapper = styled.div`
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-direction: column;
+// EmailJS public identifiers (safe to ship in client code).
+const EMAILJS = {
+  service: "service_tox7kqs",
+  template: "template_nv7k7mj",
+  publicKey: "SybVGsYS52j2TfLbi",
+};
+
+const Layout = styled.div`
   width: 100%;
-  max-width: 1350px;
-  padding: 0px 0px 80px 0px;
-  gap: 12px;
-  @media (max-width: 960px) {
-    flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: center;
+  gap: 32px;
+`;
+
+const Side = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+`;
+
+const Globe = styled.div`
+  height: 360px;
+  @media (pointer: coarse) {
+    /* Let touch users scroll the page past the globe. */
+    pointer-events: none;
+    height: 280px;
   }
 `;
 
-const Title = styled.div`
-  font-size: 52px;
-  text-align: center;
-  font-weight: 600;
-  margin-top: 20px;
-  color: ${({ theme }) => theme.text_primary};
-  @media (max-width: 768px) {
-    margin-top: 12px;
-    font-size: 32px;
+const DirectLink = styled.a`
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: ${({ theme }) => theme.surface};
+  border: 1px solid ${({ theme }) => theme.border};
+  text-decoration: none;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  svg {
+    flex-shrink: 0;
+    color: ${({ theme }) => theme.primaryLight};
+    font-size: 20px;
+  }
+  &:hover {
+    border-color: ${({ theme }) => theme.primary};
   }
 `;
 
-const Desc = styled.div`
-  font-size: 18px;
-  text-align: center;
-  max-width: 600px;
+const Form = styled.form`
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 4vw, 32px);
+  border-radius: 14px;
+  background: ${({ theme }) => theme.surface};
+  border: 1px solid ${({ theme }) => theme.border};
+  box-shadow: rgba(23, 92, 230, 0.1) 0 4px 24px;
+  h3 {
+    font-size: 22px;
+  }
+`;
+
+const Label = styled.label`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
   color: ${({ theme }) => theme.text_secondary};
-  @media (max-width: 768px) {
-    margin-top: 12px;
+  input,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(177, 178, 179, 0.35);
+    background: transparent;
+    color: ${({ theme }) => theme.text_primary};
     font-size: 16px;
   }
-`;
-const ContactForm = styled.form`
-  width: 95%;
-  max-width: 600px;
-  display: flex;
-  flex-direction: column;
-  background-color: rgba(17, 25, 40, 0.83);
-  border: 1px solid rgba(255, 255, 255, 0.125);
-  padding: 32px;
-  border-radius: 12px;
-  box-shadow: rgba(23, 92, 230, 0.1) 0px 4px 24px;
-  margin-top: 28px;
-  gap: 12px;
-`;
-const ContactTitle = styled.div`
-  font-size: 28px;
-  margin-bottom: 6px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_primary};
-`;
-const ContactInput = styled.input`
-  flex: 1;
-  background-color: transparent;
-  border: 1px solid ${({ theme }) => theme.text_secondary + 50};
-  outline: none;
-  font-size: 18px;
-  color: ${({ theme }) => theme.text_primary};
-  border-radius: 12px;
-  padding: 12px 16px;
-  &:focus {
-    border: 1px solid ${({ theme }) => theme.primary};
+  textarea {
+    resize: vertical;
+  }
+  input:focus,
+  textarea:focus {
+    border-color: ${({ theme }) => theme.primary};
   }
 `;
-const ContactInputMessage = styled.textarea`
-  flex: 1;
-  background-color: transparent;
-  border: 1px solid ${({ theme }) => theme.text_secondary + 50};
-  outline: none;
-  font-size: 18px;
-  color: ${({ theme }) => theme.text_primary};
-  border-radius: 12px;
-  padding: 12px 16px;
-  &:focus {
-    border: 1px solid ${({ theme }) => theme.primary};
-  }
+
+const Honeypot = styled.input`
+  position: absolute;
+  left: -9999px;
 `;
-const ContactButton = styled.input`
-  width: 100%;
-  text-decoration: none;
-  text-align: center;
-  background: hsla(271, 100%, 50%, 1);
-  background: linear-gradient(
-    225deg,
-    hsla(271, 100%, 50%, 1) 0%,
-    hsla(294, 100%, 50%, 1) 100%
-  );
-  background: -moz-linear-gradient(
-    225deg,
-    hsla(271, 100%, 50%, 1) 0%,
-    hsla(294, 100%, 50%, 1) 100%
-  );
-  background: -webkit-linear-gradient(
-    225deg,
-    hsla(271, 100%, 50%, 1) 0%,
-    hsla(294, 100%, 50%, 1) 100%
-  );
+
+const Submit = styled.button`
   padding: 13px 16px;
-  margin-top: 2px;
-  border-radius: 12px;
-  border: none;
-  color: ${({ theme }) => theme.text_primary};
-  font-size: 18px;
+  border: 0;
+  border-radius: 10px;
+  background: ${({ theme }) => theme.gradient};
+  color: #fff;
+  font-size: 17px;
   font-weight: 600;
+  cursor: pointer;
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
 `;
+
+const Status = styled.p`
+  min-height: 1.5em;
+  font-size: 14px;
+  color: ${({ $error }) => ($error ? "#ff8a8a" : "#7ee2a8")};
+`;
+
+const messages = {
+  sent: "Message sent. Thank you, I will get back to you soon.",
+  error: `Could not send the message. Please email me at ${Bio.email}.`,
+};
 
 const Contact = () => {
-  const form = useRef();
+  const form = useRef(null);
+  const [status, setStatus] = useState("idle");
+  const [globeRef, showGlobe] = useNearViewport();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    emailjs
-      .sendForm(
-        "service_tox7kqs",
-        "template_nv7k7mj",
-        form.current,
-        "SybVGsYS52j2TfLbi"
-      )
-      .then(
-        (result) => {
-          alert("Message Sent");
-          form.current.reset();
-        },
-        (error) => {
-          alert(`Could not send the message. Please email me at ${Bio.email}`);
-        }
-      );
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    // Bots fill the hidden field; people never see it.
+    if (form.current.elements.website.value) return;
+
+    setStatus("sending");
+    try {
+      await emailjs.sendForm(EMAILJS.service, EMAILJS.template, form.current, {
+        publicKey: EMAILJS.publicKey,
+      });
+      form.current.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
-    <Container id="Contact">
-      <Wrapper>
-        <EarthCanvas />
-        <Title>Contact</Title>
-        <Desc>
-          Feel free to reach out to me for any questions or opportunities!
-        </Desc>
-        <ContactForm onSubmit={handleSubmit}>
-          <ContactTitle>Email Me 🚀</ContactTitle>
-          <ContactInput placeholder="Your Email" name="from_email" type="email" required />
-          <ContactInput placeholder="Your Name" name="from_name" required />
-          <ContactInput placeholder="Subject" name="subject" />
-          <ContactInputMessage placeholder="Message" name="message" rows={4} required />
-          <ContactButton type="submit" value="Send" />
-        </ContactForm>
-      </Wrapper>
-    </Container>
+    <Section
+      id="contact"
+      title="Contact"
+      subtitle="Feel free to reach out to me for any questions or opportunities!"
+    >
+      <Layout>
+        <Side>
+          <Globe ref={globeRef} aria-hidden="true">
+            {showGlobe && (
+              <SafeCanvas>
+                <EarthCanvas />
+              </SafeCanvas>
+            )}
+          </Globe>
+          <DirectLink href={`mailto:${Bio.email}`}>
+            <FaEnvelope aria-hidden="true" /> {Bio.email}
+          </DirectLink>
+          <DirectLink href={Bio.linkedin} target="_blank" rel="noreferrer">
+            <FaLinkedinIn aria-hidden="true" /> Connect on LinkedIn
+          </DirectLink>
+          <DirectLink href={Bio.github} target="_blank" rel="noreferrer">
+            <FaGithub aria-hidden="true" /> See my code on GitHub
+          </DirectLink>
+        </Side>
+
+        <Form ref={form} onSubmit={handleSubmit}>
+          <h3>Email Me 🚀</h3>
+          <Label>
+            Your email
+            <input
+              name="from_email"
+              type="email"
+              autoComplete="email"
+              required
+            />
+          </Label>
+          <Label>
+            Your name
+            <input name="from_name" autoComplete="name" required />
+          </Label>
+          <Label>
+            Subject
+            <input name="subject" />
+          </Label>
+          <Label>
+            Message
+            <textarea name="message" rows={5} required />
+          </Label>
+          <Honeypot
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+          <Submit type="submit" disabled={status === "sending"}>
+            {status === "sending" ? "Sending..." : "Send"}
+          </Submit>
+          <Status role="status" $error={status === "error"}>
+            {messages[status]}
+          </Status>
+        </Form>
+      </Layout>
+    </Section>
   );
 };
 
