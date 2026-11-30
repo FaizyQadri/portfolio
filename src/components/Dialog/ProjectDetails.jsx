@@ -65,7 +65,7 @@ const Desc = styled.div`
 
 const Image = styled.img`
   width: 100%;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 12px;
   margin-top: 30px;
   box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.3);
@@ -198,7 +198,7 @@ const ProjectDetails = ({ openModal, setOpenModal }) => {
             }}
             onClick={() => setOpenModal({ state: false, project: null })}
           />
-          <Image src={project?.image} />
+          {project?.image && <Image src={project.image} alt={project.title} />}
           <Title>{project?.title}</Title>
           <Date>{project.date}</Date>
           <Tags>
@@ -235,12 +235,16 @@ const ProjectDetails = ({ openModal, setOpenModal }) => {
             </>
           )}
           <ButtonGroup>
-            <Button dull href={project?.github} target="new">
-              View Code
-            </Button>
-            <Button href={project?.webapp} target="new">
-              View Live App
-            </Button>
+            {project?.github && (
+              <Button dull href={project.github} target="_blank">
+                View Code
+              </Button>
+            )}
+            {project?.webapp && (
+              <Button href={project.webapp} target="_blank">
+                View on Play Store
+              </Button>
+            )}
           </ButtonGroup>
         </Wrapper>
       </Container>
