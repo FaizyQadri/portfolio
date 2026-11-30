@@ -95,22 +95,31 @@ const Footer = () => {
           <NavLink href="#Experience">Experience</NavLink>
           <NavLink href="#Projects">Projects</NavLink>
           <NavLink href="#Education">Education</NavLink>
+          <NavLink href="#Contact">Contact</NavLink>
         </Nav>
         <SocialMediaIcons>
-          <SocialMediaIcon href={Bio.facebook} target="display">
-            <FacebookIcon />
-          </SocialMediaIcon>
-          <SocialMediaIcon href={Bio.twitter} target="display">
-            <TwitterIcon />
-          </SocialMediaIcon>
-          <SocialMediaIcon href={Bio.linkedin} target="display">
-            <LinkedInIcon />
-          </SocialMediaIcon>
-          <SocialMediaIcon href={Bio.insta} target="display">
-            <InstagramIcon />
-          </SocialMediaIcon>
+          {Bio.facebook && (
+            <SocialMediaIcon href={Bio.facebook} target="_blank" rel="noreferrer">
+              <FacebookIcon />
+            </SocialMediaIcon>
+          )}
+          {Bio.twitter && (
+            <SocialMediaIcon href={Bio.twitter} target="_blank" rel="noreferrer">
+              <TwitterIcon />
+            </SocialMediaIcon>
+          )}
+          {Bio.linkedin && (
+            <SocialMediaIcon href={Bio.linkedin} target="_blank" rel="noreferrer">
+              <LinkedInIcon />
+            </SocialMediaIcon>
+          )}
+          {Bio.insta && (
+            <SocialMediaIcon href={Bio.insta} target="_blank" rel="noreferrer">
+              <InstagramIcon />
+            </SocialMediaIcon>
+          )}
         </SocialMediaIcons>
-        <Copyright>&copy; 2025 Faizan Ansari. All rights reserved.</Copyright>
+        <Copyright>&copy; {new Date().getFullYear()} Faizan Ansari. All rights reserved.</Copyright>
       </FooterWrapper>
     </FooterContainer>
   );
