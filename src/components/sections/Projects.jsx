@@ -104,8 +104,7 @@ const Projects = ({ openModal, setOpenModal }) => {
             marginBottom: "40px",
           }}
         >
-          I have worked on a wide range of projects. From web apps to android
-          apps. Here are some of my projects.
+          Production Android and iOS apps I have built across fintech, ERP, logistics and e-commerce.
         </Desc>
         <ToggleButtonGroup>
           <ToggleButton
