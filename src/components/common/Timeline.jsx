@@ -1,6 +1,9 @@
+import { useEffect, useRef } from "react";
 import styled from "styled-components";
 
-export const Timeline = styled.ol`
+const STAGGER_MS = 140;
+
+const List = styled.ol`
   list-style: none;
   width: 100%;
   max-width: 860px;
@@ -22,7 +25,61 @@ export const Timeline = styled.ol`
       display: none;
     }
   }
+
+  /* Cards start hidden only once JS has marked them, so nothing is lost
+     without JS. Each one rises into place when it scrolls into view. */
+  & > li[data-reveal] {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+    transition: opacity 0.6s ease-out,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  & > li[data-reveal] > div:first-child {
+    transform: scale(0.4);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: inherit;
+  }
+  & > li[data-reveal="shown"] {
+    opacity: 1;
+    transform: none;
+  }
+  & > li[data-reveal="shown"] > div:first-child {
+    transform: none;
+  }
 `;
+
+export const Timeline = ({ children }) => {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const list = ref.current;
+    const reduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (!list || reduced || !("IntersectionObserver" in window)) return undefined;
+
+    const items = [...list.children];
+    items.forEach((item) => item.setAttribute("data-reveal", "hidden"));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Cards that appear together still pop in one after another.
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach((entry, order) => {
+            entry.target.style.transitionDelay = `${order * STAGGER_MS}ms`;
+            entry.target.setAttribute("data-reveal", "shown");
+            observer.unobserve(entry.target);
+          });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  return <List ref={ref}>{children}</List>;
+};
 
 const Row = styled.li`
   display: grid;
