@@ -11,7 +11,7 @@ const Header = styled.header`
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(9, 9, 23, 0.85);
+  background: rgba(11, 12, 16, 0.8);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -119,7 +119,7 @@ const MobileMenu = styled.div`
   align-items: flex-start;
   gap: 18px;
   padding: 20px 24px 28px;
-  background: #121224;
+  background: #121318;
   border-radius: 0 0 20px 20px;
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
   ul {

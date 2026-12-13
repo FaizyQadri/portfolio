@@ -79,7 +79,7 @@ const Screenshots = styled.ul`
     width: auto;
     max-width: none;
     border-radius: 12px;
-    background: #22223a;
+    background: #1c1d23;
   }
 `;
 
@@ -100,7 +100,7 @@ const Tags = styled.ul`
   li {
     padding: 4px 12px;
     border-radius: 8px;
-    background: rgba(133, 76, 230, 0.2);
+    background: rgba(139, 127, 232, 0.12);
     color: ${({ theme }) => theme.primaryLight};
     font-size: 13px;
   }
@@ -114,7 +114,7 @@ const StoreLink = styled.a`
   padding: 13px;
   border-radius: 10px;
   background: ${({ theme }) => theme.primary};
-  color: #fff;
+  color: #0b0c10;
   font-weight: 600;
   text-decoration: none;
 `;

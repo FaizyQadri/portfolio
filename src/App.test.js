@@ -3,9 +3,6 @@ import emailjs from "@emailjs/browser";
 import App from "./App";
 import { projects, sections } from "./data/constants";
 
-// WebGL does not exist in jsdom.
-jest.mock("./components/canvas/Stars", () => () => null);
-jest.mock("./components/canvas/Earth", () => () => null);
 jest.mock("@emailjs/browser", () => ({ sendForm: jest.fn() }));
 
 beforeAll(() => {

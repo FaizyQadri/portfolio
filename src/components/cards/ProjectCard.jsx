@@ -24,7 +24,7 @@ const Preview = styled.div`
   justify-content: center;
   gap: 10px;
   overflow: hidden;
-  background: linear-gradient(160deg, #2a1658 0%, #14142a 100%);
+  background: linear-gradient(180deg, #1a1b22 0%, #121318 100%);
   img {
     width: 30%;
     height: auto;
@@ -80,7 +80,7 @@ const Tags = styled.ul`
   li {
     padding: 2px 10px;
     border-radius: 10px;
-    background: rgba(133, 76, 230, 0.18);
+    background: rgba(139, 127, 232, 0.12);
     color: ${({ theme }) => theme.primaryLight};
     font-size: 12px;
   }
@@ -103,7 +103,7 @@ const Action = styled.button`
   border-radius: 10px;
   border: 1px solid ${({ theme }) => theme.primary};
   background: ${({ theme, $solid }) => ($solid ? theme.primary : "transparent")};
-  color: #fff;
+  color: ${({ $solid }) => ($solid ? "#0b0c10" : "#ededef")};
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;

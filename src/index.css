@@ -12,8 +12,15 @@ html {
 }
 
 body {
-  background: #090917;
-  color: #f2f3f4;
+  background-color: #0b0c10;
+  /* One soft, static glow at the top: no motion, no noise. */
+  background-image: radial-gradient(
+    ellipse 80% 50% at 50% -10%,
+    rgba(139, 127, 232, 0.14),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+  color: #ededef;
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.5;
   overflow-x: hidden;
@@ -45,7 +52,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid #b18cff;
+  outline: 2px solid #b9b1f5;
   outline-offset: 3px;
 }
 
@@ -55,11 +62,11 @@ a {
 }
 
 ::-webkit-scrollbar-track {
-  background: #141422;
+  background: #0b0c10;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #575c66;
+  background: #2a2b31;
   border-radius: 6px;
 }
 

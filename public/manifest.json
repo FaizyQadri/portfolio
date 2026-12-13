@@ -1,6 +1,6 @@
 {
   "short_name": "Faizan Ansari",
-  "name": "Faizan Ansari | Frontend Developer",
+  "name": "Faizan Ansari | React Native Developer",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#090917",
-  "background_color": "#090917"
+  "theme_color": "#0B0C10",
+  "background_color": "#0B0C10"
 }

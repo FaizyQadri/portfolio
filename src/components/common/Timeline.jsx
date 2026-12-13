@@ -15,7 +15,7 @@ export const Timeline = styled.ol`
     bottom: 8px;
     left: 23px;
     width: 2px;
-    background: rgba(133, 76, 230, 0.45);
+    background: rgba(255, 255, 255, 0.1);
   }
   @media (max-width: 640px) {
     &::before {
@@ -43,8 +43,9 @@ const Marker = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: ${({ theme }) => theme.gradient};
-  color: #fff;
+  background: ${({ theme }) => theme.bgLight};
+  border: 1px solid ${({ theme }) => theme.border};
+  color: ${({ theme }) => theme.primaryLight};
   font-weight: 700;
   img {
     width: 100%;
@@ -62,7 +63,6 @@ const Card = styled.article`
   border-radius: 14px;
   background: ${({ theme }) => theme.surface};
   border: 1px solid ${({ theme }) => theme.border};
-  box-shadow: rgba(23, 92, 230, 0.15) 0 4px 24px;
 `;
 
 const Head = styled.div`
@@ -85,7 +85,7 @@ const Head = styled.div`
 const DateBadge = styled.span`
   padding: 4px 12px;
   border-radius: 30px;
-  background: rgba(133, 76, 230, 0.18);
+  background: rgba(139, 127, 232, 0.12);
   color: ${({ theme }) => theme.primaryLight};
   font-size: 12.5px;
   white-space: nowrap;

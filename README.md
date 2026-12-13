@@ -2,8 +2,8 @@
 
 Live: https://faizanansari.vercel.app
 
-Portfolio of Faizan Ansari, Frontend Developer. Built with React,
-styled-components and three.js (react-three-fiber), deployed on Vercel.
+Portfolio of Faizan Ansari, React Native Developer. Built with React,
+styled-components, deployed on Vercel.
 
 ## Run locally
 

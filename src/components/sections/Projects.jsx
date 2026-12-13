@@ -18,7 +18,7 @@ const Filter = styled.button`
   border: 1px solid ${({ theme }) => theme.primary};
   background: ${({ theme, $active }) =>
     $active ? theme.primary : "transparent"};
-  color: ${({ theme, $active }) => ($active ? "#fff" : theme.primaryLight)};
+  color: ${({ theme, $active }) => ($active ? "#0b0c10" : theme.primaryLight)};
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;

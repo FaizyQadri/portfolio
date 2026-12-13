@@ -1,20 +1,11 @@
 import styled, { keyframes } from "styled-components";
 import { FaDownload, FaEnvelope, FaLocationDot } from "react-icons/fa6";
 import { Bio, projects, stats } from "../../data/constants";
-import useTypewriter from "../../hooks/useTypewriter";
 
 // Movement only: the text must stay readable even if animations are paused.
 const rise = keyframes`
   from { transform: translateY(18px); }
   to { transform: none; }
-`;
-
-const blink = keyframes`
-  50% { opacity: 0; }
-`;
-
-const float = keyframes`
-  50% { transform: translateY(-10px); }
 `;
 
 const Container = styled.section`
@@ -60,14 +51,10 @@ const Title = styled.h1`
 const Role = styled.p`
   min-height: 1.6em;
   margin: 10px 0 16px;
-  font-size: clamp(19px, 3.6vw, 30px);
-  font-weight: 600;
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 500;
   color: ${({ theme }) => theme.primaryLight};
-`;
-
-const Cursor = styled.span`
-  margin-left: 2px;
-  animation: ${blink} 1s step-end infinite;
+  letter-spacing: 0.01em;
 `;
 
 const Description = styled.p`
@@ -95,14 +82,17 @@ const Button = styled.a`
   min-width: 180px;
   padding: 14px 26px;
   border-radius: 50px;
-  border: 1px solid ${({ theme }) => theme.primary};
-  background: ${({ theme, $solid }) => ($solid ? theme.gradient : "transparent")};
-  color: #fff;
+  border: 1px solid
+    ${({ theme, $solid }) => ($solid ? theme.primary : "rgba(255, 255, 255, 0.16)")};
+  background: ${({ theme, $solid }) => ($solid ? theme.primary : "transparent")};
+  color: ${({ $solid }) => ($solid ? "#0b0c10" : "#ededef")};
   font-weight: 600;
   text-decoration: none;
-  transition: transform 0.2s;
+  transition: background 0.2s, border-color 0.2s;
   &:hover {
-    transform: translateY(-3px);
+    background: ${({ theme, $solid }) =>
+      $solid ? theme.primaryLight : "rgba(255, 255, 255, 0.04)"};
+    border-color: ${({ theme }) => theme.primaryLight};
   }
 `;
 
@@ -110,10 +100,9 @@ const Phone = styled.div`
   width: 280px;
   padding: 12px;
   border-radius: 44px;
-  background: #15152a;
+  background: #16171c;
   border: 1px solid ${({ theme }) => theme.border};
-  box-shadow: 0 30px 80px rgba(133, 76, 230, 0.3);
-  animation: ${float} 6s ease-in-out infinite;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45);
 `;
 
 const Screen = styled.div`
@@ -121,7 +110,7 @@ const Screen = styled.div`
   min-height: 450px;
   padding: 44px 14px 20px;
   border-radius: 34px;
-  background: linear-gradient(165deg, #1d1145 0%, #0c0c1f 60%, #240b3a 100%);
+  background: linear-gradient(180deg, #17171f 0%, #0e0f13 100%);
   display: flex;
   flex-direction: column;
   text-align: center;
@@ -171,7 +160,7 @@ const AppButton = styled.button`
     transition: transform 0.2s;
   }
   &:hover img {
-    transform: scale(1.1);
+    transform: scale(1.05);
   }
 `;
 
@@ -203,7 +192,8 @@ const Stat = styled.li`
   strong {
     display: block;
     font-size: clamp(26px, 4vw, 34px);
-    color: ${({ theme }) => theme.primaryLight};
+    font-weight: 600;
+    color: ${({ theme }) => theme.text_primary};
   }
   span {
     font-size: 13px;
@@ -212,8 +202,6 @@ const Stat = styled.li`
 `;
 
 const Hero = ({ onOpenProject }) => {
-  const role = useTypewriter(Bio.roles);
-
   return (
     <Container id="about" aria-labelledby="hero-title">
       <Inner>
@@ -224,12 +212,7 @@ const Hero = ({ onOpenProject }) => {
           <Title id="hero-title">
             Hi, I am <span>{Bio.name}</span>
           </Title>
-          <Role aria-label={Bio.roles.join(", ")}>
-            <span aria-hidden="true">
-              {role}
-              <Cursor>|</Cursor>
-            </span>
-          </Role>
+          <Role>{Bio.roles.join(" · ")}</Role>
           <Description>{Bio.description}</Description>
           <Actions>
             <Button $solid href={Bio.resume} target="_blank" rel="noreferrer">

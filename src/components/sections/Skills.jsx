@@ -14,10 +14,8 @@ const Group = styled.div`
   border-radius: 16px;
   background: ${({ theme }) => theme.surface};
   border: 1px solid ${({ theme }) => theme.border};
-  box-shadow: rgba(23, 92, 230, 0.15) 0 4px 24px;
-  transition: transform 0.25s, border-color 0.25s;
+  transition: border-color 0.25s;
   &:hover {
-    transform: translateY(-4px);
     border-color: ${({ theme }) => theme.primary};
   }
 `;
@@ -63,7 +61,7 @@ const Domains = styled.div`
 const Domain = styled.li`
   padding: 6px 16px;
   border-radius: 30px;
-  background: rgba(133, 76, 230, 0.18);
+  background: rgba(139, 127, 232, 0.12);
   color: ${({ theme }) => theme.primaryLight};
   font-size: 13.5px;
 `;
@@ -81,7 +79,7 @@ const Skills = () => (
           <List>
             {group.skills.map(({ name, icon: Icon, color }) => (
               <Item key={name}>
-                <Icon aria-hidden="true" color={color || "#B18CFF"} />
+                <Icon aria-hidden="true" color={color || "#B9B1F5"} />
                 {name}
               </Item>
             ))}

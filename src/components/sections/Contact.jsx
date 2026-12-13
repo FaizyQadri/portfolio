@@ -1,13 +1,9 @@
-import { lazy, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import styled from "styled-components";
 import emailjs from "@emailjs/browser";
 import { FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { Bio } from "../../data/constants";
-import useNearViewport from "../../hooks/useNearViewport";
 import Section from "../common/Section";
-import SafeCanvas from "../common/SafeCanvas";
-
-const EarthCanvas = lazy(() => import("../canvas/Earth"));
 
 // EmailJS public identifiers (safe to ship in client code).
 const EMAILJS = {
@@ -20,8 +16,8 @@ const Layout = styled.div`
   width: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  align-items: center;
-  gap: 32px;
+  align-items: start;
+  gap: 40px;
 `;
 
 const Side = styled.div`
@@ -30,12 +26,17 @@ const Side = styled.div`
   gap: 14px;
 `;
 
-const Globe = styled.div`
-  height: 360px;
-  @media (pointer: coarse) {
-    /* Let touch users scroll the page past the globe. */
-    pointer-events: none;
-    height: 280px;
+const Intro = styled.div`
+  margin-bottom: 8px;
+  h3 {
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  p {
+    margin-top: 10px;
+    max-width: 420px;
+    color: ${({ theme }) => theme.text_secondary};
   }
 `;
 
@@ -68,7 +69,6 @@ const Form = styled.form`
   border-radius: 14px;
   background: ${({ theme }) => theme.surface};
   border: 1px solid ${({ theme }) => theme.border};
-  box-shadow: rgba(23, 92, 230, 0.1) 0 4px 24px;
   h3 {
     font-size: 22px;
   }
@@ -85,8 +85,8 @@ const Label = styled.label`
     width: 100%;
     padding: 12px 14px;
     border-radius: 10px;
-    border: 1px solid rgba(177, 178, 179, 0.35);
-    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #0b0c10;
     color: ${({ theme }) => theme.text_primary};
     font-size: 16px;
   }
@@ -95,6 +95,7 @@ const Label = styled.label`
   }
   input:focus,
   textarea:focus {
+    outline: none;
     border-color: ${({ theme }) => theme.primary};
   }
 `;
@@ -108,9 +109,13 @@ const Submit = styled.button`
   padding: 13px 16px;
   border: 0;
   border-radius: 10px;
-  background: ${({ theme }) => theme.gradient};
-  color: #fff;
-  font-size: 17px;
+  background: ${({ theme }) => theme.primary};
+  color: #0b0c10;
+  font-size: 16px;
+  transition: background 0.2s;
+  &:hover:not(:disabled) {
+    background: ${({ theme }) => theme.primaryLight};
+  }
   font-weight: 600;
   cursor: pointer;
   &:disabled {
@@ -133,7 +138,6 @@ const messages = {
 const Contact = () => {
   const form = useRef(null);
   const [status, setStatus] = useState("idle");
-  const [globeRef, showGlobe] = useNearViewport();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -156,17 +160,17 @@ const Contact = () => {
     <Section
       id="contact"
       title="Contact"
-      subtitle="Feel free to reach out to me for any questions or opportunities!"
+      subtitle="Questions, opportunities or a project in mind? I would like to hear about it."
     >
       <Layout>
         <Side>
-          <Globe ref={globeRef} aria-hidden="true">
-            {showGlobe && (
-              <SafeCanvas>
-                <EarthCanvas />
-              </SafeCanvas>
-            )}
-          </Globe>
+          <Intro>
+            <h3>Let's build something useful.</h3>
+            <p>
+              Open to React Native and mobile roles. Email is the quickest way
+              to reach me.
+            </p>
+          </Intro>
           <DirectLink href={`mailto:${Bio.email}`}>
             <FaEnvelope aria-hidden="true" /> {Bio.email}
           </DirectLink>
@@ -179,7 +183,7 @@ const Contact = () => {
         </Side>
 
         <Form ref={form} onSubmit={handleSubmit}>
-          <h3>Email Me 🚀</h3>
+          <h3>Send a message</h3>
           <Label>
             Your email
             <input
