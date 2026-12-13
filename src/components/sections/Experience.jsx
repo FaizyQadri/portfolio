@@ -15,16 +15,42 @@ const Points = styled.ul`
   color: rgba(242, 243, 244, 0.85);
 `;
 
+const Stack = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid ${({ theme }) => theme.border};
+`;
+
+const StackLabel = styled.span`
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.text_secondary};
+`;
+
 const Tags = styled.ul`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 16px;
   li {
-    padding: 3px 10px;
-    border-radius: 8px;
-    border: 1px solid rgba(242, 243, 244, 0.22);
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: ${({ theme }) => theme.accentSoft};
+    border: 1px solid rgba(139, 127, 232, 0.35);
+    color: ${({ theme }) => theme.primaryLight};
     font-size: 12.5px;
+    font-weight: 500;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  li:hover {
+    background: rgba(139, 127, 232, 0.22);
+    border-color: ${({ theme }) => theme.primary};
+    color: #fff;
   }
 `;
 
@@ -56,11 +82,14 @@ const Experience = () => (
               <li key={point}>{point}</li>
             ))}
           </Points>
-          <Tags aria-label="Skills used">
-            {job.skills.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </Tags>
+          <Stack>
+            <StackLabel aria-hidden="true">Tech stack</StackLabel>
+            <Tags aria-label="Tech stack">
+              {job.skills.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </Tags>
+          </Stack>
         </TimelineItem>
       ))}
     </Timeline>
