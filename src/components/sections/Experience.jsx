@@ -25,14 +25,6 @@ const Stack = styled.div`
   border-top: 1px solid ${({ theme }) => theme.border};
 `;
 
-const StackLabel = styled.span`
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.text_secondary};
-`;
-
 const Tags = styled.ul`
   display: flex;
   flex-wrap: wrap;
@@ -83,7 +75,6 @@ const Experience = () => (
             ))}
           </Points>
           <Stack>
-            <StackLabel aria-hidden="true">Tech stack</StackLabel>
             <Tags aria-label="Tech stack">
               {job.skills.map((tag) => (
                 <li key={tag}>{tag}</li>
