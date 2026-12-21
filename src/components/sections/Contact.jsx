@@ -167,7 +167,7 @@ const Contact = () => {
           <Intro>
             <h3>Let's build something useful.</h3>
             <p>
-              Open to React Native and mobile roles. Email is the quickest way
+              Open to Full Stack and React Native roles. Email is the quickest way
               to reach me.
             </p>
           </Intro>
