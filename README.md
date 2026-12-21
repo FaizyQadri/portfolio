@@ -2,7 +2,7 @@
 
 Live: https://faizanansari.vercel.app
 
-Portfolio of Faizan Ansari, React Native Developer. Built with React,
+Portfolio of Faizan Ansari, Full Stack Developer (React Native, React.js, Node.js). Built with React,
 styled-components, deployed on Vercel.
 
 ## Run locally
